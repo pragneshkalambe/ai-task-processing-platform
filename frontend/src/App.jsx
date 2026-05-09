@@ -37,7 +37,6 @@ function App() {
     });
   };
 
-  // ---------------- REGISTER / LOGIN ----------------
 
   const submitAuth = async () => {
     try {
@@ -64,7 +63,6 @@ function App() {
     }
   };
 
-  // ---------------- CREATE TASK ----------------
 
   const createTask = async () => {
     try {
@@ -86,7 +84,6 @@ function App() {
     }
   };
 
-  // ---------------- FETCH TASKS ----------------
 
   const fetchTasks = async () => {
     try {
@@ -108,7 +105,6 @@ function App() {
     }
   };
 
-  // ---------------- AUTO FETCH ----------------
 
   useEffect(() => {
     if (!token) return;
@@ -122,14 +118,14 @@ function App() {
     return () => clearInterval(interval);
   }, [token]);
 
-  // ---------------- LOGOUT ----------------
+
 
   const logout = () => {
     localStorage.removeItem("token");
     setToken(null);
   };
 
-  // ================= AUTH UI =================
+
 
   if (!token) {
     return (
@@ -187,7 +183,6 @@ function App() {
     );
   }
 
-  // ================= TASK UI =================
 
   return (
     <div style={{ padding: "20px" }}>
