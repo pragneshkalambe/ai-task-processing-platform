@@ -19,7 +19,7 @@ spec:
     spec:
       containers:
         - name: frontend
-          image: frontend:latest
+          image: ai-task-platform_frontend:latest
           imagePullPolicy: Never
           
           ports:

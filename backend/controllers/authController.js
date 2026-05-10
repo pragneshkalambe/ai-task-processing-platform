@@ -49,14 +49,14 @@ const loginUser = async (req, res) => {
     let { email, password } = req.body;
     let existingUser = await User.findOne({ email });
     if (!existingUser) {
-        res.status(400).json({
+      return res.status(400).json({
             message: "user not found"
         })
     }
 
-    let matchPassword = bcrypt.compare(password, existingUser.password);
+    let matchPassword = await bcrypt.compare(password, existingUser.password);
     if (!matchPassword) {
-        res.status(400).json({ message: "wrong password" })
+      return res.status(400).json({ message: "wrong password" })
     }
 
     let token = jwt.sign(

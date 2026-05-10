@@ -4,7 +4,7 @@ const {loginUser,registerUser} = require('../controllers/authController');
 
 const router = express.Router();
 
-router.use("/register",registerUser);
-router.use("/login",loginUser);
+router.post("/register",registerUser);
+router.post("/login",loginUser);
 
 module.exports = router

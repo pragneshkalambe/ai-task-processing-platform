@@ -1,21 +1,16 @@
 apiVersion: apps/v1
 kind: Deployment
-
 metadata:
   name: backend
-
 spec:
   replicas: 1
-
   selector:
     matchLabels:
       app: backend
-
   template:
     metadata:
       labels:
         app: backend
-
     spec:
       containers:
         - name: backend
@@ -27,7 +22,7 @@ spec:
 
           env:
             - name: MONGO_URI
-              value: "YOUR_MONGO_URI"
+              value: "mongodb+srv://kalambepragnesh_db_user:7yJxFtTs6IEmnh2Q@cluster0.lt3bltf.mongodb.net/aiTaskPlatform?retryWrites=true&w=majority"
 
             - name: JWT_SECRET
               value: "secret123"
@@ -36,18 +31,16 @@ spec:
               value: "redis"
 
 ---
-
 apiVersion: v1
 kind: Service
-
 metadata:
   name: backend
-
 spec:
+  type: NodePort   
   selector:
     app: backend
-
   ports:
     - protocol: TCP
       port: 5000
       targetPort: 5000
+      nodePort: 30008

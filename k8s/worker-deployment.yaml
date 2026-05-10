@@ -24,7 +24,7 @@ spec:
           
           env:
             - name: MONGO_URI
-              value: "YOUR_MONGO_URI"
+              value: "mongodb+srv://kalambepragnesh_db_user:7yJxFtTs6IEmnh2Q@cluster0.lt3bltf.mongodb.net/aiTaskPlatform?retryWrites=true&w=majority"
 
             - name: REDIS_HOST
               value: "redis"
